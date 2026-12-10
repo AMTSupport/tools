@@ -45,7 +45,7 @@ jobs:
         id: check-root-changes
         if: ${{ steps.extract-crates.outputs.changed_crates == '' }}
         run: |
-          changes=$(git diff --name-only ${{ github.event.before }} ${{ github.event.ref }} | grep -oP '^(Cargo.toml|Cargo.lock|flake.nix|.github/workflows/ci.yml)$' | sort -u)
+          changes=$(git diff --name-only ${{ github.event.before }} ${{ github.event.ref }} | grep -oP '^(Cargo\.toml|Cargo\.lock|flake\.nix|flake\.lock|\.github/workflows/ci\.yml)$' | sort -u)
           if [ -n "$changes" ]; then
             echo "rebuild_all=true" >> "$GITHUB_OUTPUT"
             echo "All Crates will be rebuilt due to changes in root build files."
@@ -57,14 +57,7 @@ jobs:
           if [ "${{ steps.check-root-changes.outputs.rebuild_all }}" == true ]; then
             crates=$(find crates -mindepth 1 -maxdepth 1 -type d -exec basename {} \;)
           else
-            readarray -d ',' -t crates <<< '${{ steps.extract-crates.outputs.changed_crates }}'
-          fi
-
-          echo "Crates: ${crates[*]}"
-          if [ ${#crates[@]} -eq 0 ]; then
-            echo "No crates have changed."
-            echo "matrix={}" >> "$GITHUB_OUTPUT"
-            exit 0
+            crates='${{ steps.extract-crates.outputs.changed_crates }}'
           fi
 
           cargo_metadata=$(cargo metadata --no-deps --format-version 1)
@@ -72,10 +65,20 @@ jobs:
           echo "available_binaries=$(echo "$cargo_metadata" | jq -r '.packages | map(select(.targets[].kind[] | contains("bin")) | .name) | join(",")')" >> "$GITHUB_OUTPUT"
 
           # We only want to build the crates defined as default members.
-          readarray -t crates < <(comm -12 <(printf "%s\n" "${crates[@]}" | sort) <(printf "%s\n" "${default_members[@]}" | sort))
+          # Split on commas, drop empty entries and intersect with the default members.
+          readarray -t crates < <(
+            printf "%s" "$crates" | tr ',' '\n' | sed '/^$/d' | sort -u \
+              | comm -12 - <(printf "%s\n" "${default_members[@]}" | sort)
+          )
 
           echo "Default Members: ${default_members[*]}"
           echo "Crates to Build: ${crates[*]}"
+
+          if [ ${#crates[@]} -eq 0 ]; then
+            echo "No default-member crates have changed."
+            echo "matrix={}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           matrix='{"system": ["x86_64-linux","aarch64-linux","x86_64-windows","aarch64-windows","aarch64-darwin"],"crate": ['
           addedAtLeastOne=false
@@ -93,7 +96,7 @@ jobs:
 
   build-artifacts:
     needs: [get-changes]
-    if: ${{ needs.get-changes.outputs.matrix != '{}' }}
+    if: ${{ needs.get-changes.outputs.matrix != '{}' && toJson(fromJson(needs.get-changes.outputs.matrix).crate) != '[]' }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.get-changes.outputs.matrix) }}
