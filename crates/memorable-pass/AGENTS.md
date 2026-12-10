@@ -26,9 +26,9 @@ memorable-pass/
 
 1. Select random words matching length criteria
 2. Apply rules via `Processor`:
-   - `addition_digits` - Add numbers
-   - `addition_separator` - Add separators
-   - `transformation_case` - Case transform
+    - `addition_digits` - Add numbers
+    - `addition_separator` - Add separators
+    - `transformation_case` - Case transform
 3. `processor.finish()` → final password
 
 ## ADDING RULES

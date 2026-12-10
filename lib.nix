@@ -79,7 +79,9 @@ rec {
       else if target.pkgsCross.stdenv.targetPlatform.isWindows then
         # Wine can only run programs from the same architecture
         if
-          target.pkgsCross.stdenv.targetPlatform.parsed.cpu.arch == pkgs.stdenv.targetPlatform.parsed.cpu.arch
+          pkgs.stdenv.hostPlatform.isLinux
+          &&
+            target.pkgsCross.stdenv.targetPlatform.parsed.cpu.arch == pkgs.stdenv.targetPlatform.parsed.cpu.arch
         then
           pkgs.writeScript "wine-wrapper" ''
             #!${pkgs.stdenv.shell}

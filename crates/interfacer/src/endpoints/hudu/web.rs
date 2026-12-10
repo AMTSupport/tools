@@ -14,7 +14,6 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-use crate::endpoints::endpoint::Endpoint;
 use crate::endpoints::hudu::structs::company::{Companies, Company};
 use crate::endpoints::hudu::structs::password::{Password, Passwords};
 use crate::endpoints::hudu::{API_ENDPOINT, API_HEADER, COMPANIES_ENDPOINT, PASSWORDS_ENDPOINT};
@@ -29,7 +28,6 @@ use std::any::Any;
 use http_cache_reqwest::{Cache, CacheMode, HttpCache, HttpCacheOptions};
 use reqwest_middleware::RequestBuilder;
 use std::collections::HashMap;
-use std::hash::Hash;
 use tracing::{error, trace};
 
 pub trait Hudu {
@@ -53,10 +51,12 @@ pub trait Hudu {
         Self: Sized;
 }
 
-impl<T: Endpoint> Hudu for T
-where
-    Self: 'static + Send + Sync + Eq + Hash + Clone,
-{
+pub struct Client {
+    base_url: String,
+    client: reqwest_middleware::ClientWithMiddleware,
+}
+
+impl Hudu for Client {
     fn hudu(base_url: &str, api_key: &str) -> Result<Self> {
         let mut headers = HeaderMap::with_capacity(2);
         headers.insert(API_HEADER, api_key.parse()?);
@@ -74,7 +74,6 @@ where
 
         Ok(Self {
             base_url: format!("{base_url}{endpoint}", endpoint = API_ENDPOINT),
-            api_key: api_key.to_string(),
             client,
         })
     }

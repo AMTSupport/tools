@@ -24,10 +24,10 @@ Backup source providers and utilities.
 1. Create feature flag in `Cargo.toml`: `sources-{name} = []`
 2. Create directory: `src/sources/{name}/`
 3. Add to `mod.rs`:
-   ```rust
-   #[cfg(feature = "sources-{name}")]
-   pub mod {name};
-   ```
+    ```rust
+    #[cfg(feature = "sources-{name}")]
+    pub mod {name};
+    ```
 4. Implement required traits (see existing providers)
 5. Wire up in CLI: `src/ui/cli/`
 

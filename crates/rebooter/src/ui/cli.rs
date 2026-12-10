@@ -45,7 +45,7 @@ impl CliUi for RebooterCli {}
 impl OneshotHandler for RebooterCli {
     type OneshotAction = Action;
 
-    async fn handle(&mut self, command: Self::Action, flags: &CommonFlags) -> CliResult<()> {
+    async fn handle(&mut self, command: Self::OneshotAction, flags: &CommonFlags) -> CliResult<()> {
         populate!(self, flags);
 
         match command {

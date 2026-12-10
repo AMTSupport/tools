@@ -211,7 +211,11 @@ pub mod user {
         .trim();
 
         let user = serde_json::from_str::<User>(json).unwrap();
-        let serialised = JsonFormat::pretty().indent_width(Some(4)).format_to_string(&user).unwrap();
+        let mut output = Vec::new();
+        let mut serialiser =
+            serde_json::Serializer::with_formatter(&mut output, serde_json::ser::PrettyFormatter::with_indent(b"    "));
+        user.serialize(&mut serialiser).unwrap();
+        let serialised = String::from_utf8(output).unwrap();
 
         assert_eq!(json, serialised, "Serialisation should be the same");
     }

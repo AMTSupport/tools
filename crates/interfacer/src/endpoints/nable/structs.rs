@@ -29,7 +29,7 @@ pub mod cdata {
 
     #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
     pub struct CData<T: FromStr> {
-        #[serde(rename(deserialize = "$text"))]
+        #[serde(default, rename(deserialize = "$text"))]
         text: String,
 
         #[serde(skip)]

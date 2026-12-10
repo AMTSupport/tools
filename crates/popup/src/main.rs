@@ -152,7 +152,7 @@ impl Informer {
 
 #[tokio::main]
 async fn main() -> anyhow::Result<ExitCode> {
-    let _guard = lib::log::init("informer", &Default::default());
+    let _guard = amt_lib::log::init("informer", &Default::default());
 
     iced::application("AMT Informer", Informer::update, Informer::view)
         .theme(Informer::theme)

@@ -231,9 +231,9 @@
                           !target.pkgsCross.stdenv.buildPlatform.canExecute target.pkgsCross.stdenv.hostPlatform
                           && !target.pkgsCross.stdenv.targetPlatform.isWindows
                         ) [ pkgs.qemu ]
-                        ++ lib.optionals target.pkgsCross.stdenv.targetPlatform.isWindows [
-                          pkgs.wineWow64Packages.minimal
-                        ];
+                        ++ lib.optionals (
+                          target.pkgsCross.stdenv.targetPlatform.isWindows && pkgs.stdenv.hostPlatform.isLinux
+                        ) [ pkgs.wineWow64Packages.minimal ];
 
                       enableParallelBuilding = true;
 

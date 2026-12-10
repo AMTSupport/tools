@@ -4114,6 +4114,7 @@ dependencies = [
 name = "popup"
 version = "0.0.1"
 dependencies = [
+ "amt-lib",
  "anyhow",
  "iced",
  "iced_aw",

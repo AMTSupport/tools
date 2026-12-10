@@ -66,7 +66,6 @@ pub mod company {
 }
 
 pub mod password {
-    use crate::endpoints::hudu::API_ENDPOINT;
     use chrono::{DateTime, Utc};
     use serde::Deserialize;
 
@@ -96,15 +95,5 @@ pub mod password {
         pub username: String,
         pub password: String,
         pub otp_secret: Option<String>,
-    }
-
-    impl Url<Client> for Password {
-        fn link(&self, hudu: &Client) -> String {
-            format!(
-                "{url}/passwords/{slug}",
-                url = hudu.base_url.strip_suffix(API_ENDPOINT).unwrap(),
-                slug = &self.identity_slug
-            )
-        }
     }
 }
