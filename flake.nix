@@ -98,7 +98,7 @@
             };
 
             packages = with pkgs; [
-              libz
+              zlib
               pkg-config
 
               act
@@ -217,7 +217,6 @@
                             mold
                           ]
                         ++ lib.optionals target.pkgsCross.stdenv.targetPlatform.isLinux [
-                          libz
                           zlib
                         ]
                         ++ lib.optionals target.pkgsCross.stdenv.targetPlatform.isWindows [ windows.mingw_w64_headers ]
