@@ -106,7 +106,7 @@ rustix = "0.38.42"
 derivative = "2.2.0"
 
 # Ast & Macros
-syn = "2.0.90"
+syn = "3.0.0"
 quote = "1.0.35"
 const_format = "0.2.34"
 paste = "1.0.14"
