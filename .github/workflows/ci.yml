@@ -185,7 +185,7 @@ jobs:
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
       # We always want to cleanup the matrix artifacts.
-      - uses: geekyeggo/delete-artifact@v5
+      - uses: geekyeggo/delete-artifact@v6
         if: ${{ always() }}
         with:
           name: build-success-*
