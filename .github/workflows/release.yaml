@@ -38,7 +38,7 @@ jobs:
       binary: ${{ steps.binary-name.outputs.binary }}
     steps:
       - uses: actions/checkout@v4
-      - uses: cachix/install-nix-action@v30
+      - uses: cachix/install-nix-action@v32
       - uses: DeterminateSystems/magic-nix-cache-action@v8
 
       - name: Is there a binary?
@@ -78,7 +78,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: cachix/install-nix-action@v30
+      - uses: cachix/install-nix-action@v32
       - uses: DeterminateSystems/magic-nix-cache-action@v8
 
       - name: Publish to crates.io
