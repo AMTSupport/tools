@@ -64,7 +64,7 @@ regex = "1.10.4"
 glob = "0.3.1"
 opendal = "0.50.2"
 cidr = "0.3.0"
-keshvar = "0.5.0"
+keshvar = "0.7.0"
 uptime_lib = "0.3.1"
 
 # Networking
