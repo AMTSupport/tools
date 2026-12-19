@@ -49,7 +49,7 @@ jobs:
           echo "result=$([[ $has_binary == "true" ]] && echo "success" || echo "failure")" >> "$GITHUB_OUTPUT"
 
         # Setup after develop invocation to avoid caching anything other than the build artifacts.
-      - uses: cachix/cachix-action@v15
+      - uses: cachix/cachix-action@v18
         with:
           name: amt
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
