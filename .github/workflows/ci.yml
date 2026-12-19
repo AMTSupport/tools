@@ -116,7 +116,7 @@ jobs:
 
       - run: nix build .#${{ matrix.crate }}-${{ matrix.system }}-dev -L --accept-flake-config
 
-      - uses: actions/upload-artifact@v4.6.2
+      - uses: actions/upload-artifact@v7.0.2
         if: ${{ contains(needs.get-changes.outputs.binaries, matrix.crate) }}
         with:
           name: ${{ matrix.crate }}-${{ matrix.system }}
@@ -124,7 +124,7 @@ jobs:
           if-no-files-found: error
 
       - run: touch "build-success-${{ matrix.crate }}-${{ matrix.system }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: build-success-${{ matrix.crate }}-${{ matrix.system }}
           path: build-success-${{ matrix.crate }}-${{ matrix.system }}
@@ -136,7 +136,7 @@ jobs:
     outputs:
       test-matrix: ${{ steps.get-test-matrix.outputs.matrix }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: build-success-*
 
