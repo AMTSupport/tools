@@ -75,7 +75,7 @@ dependencies = [
  "inquire",
  "is_elevated",
  "paste",
- "rustix 0.38.44",
+ "rustix 1.1.6",
  "self_update",
  "shlex",
  "sysexits",
@@ -5854,7 +5854,7 @@ checksum = "56e3fe0775abb70cbc66b077673efaa6dcaaf562728ff553d61e82537737a554"
 dependencies = [
  "crossbeam-channel",
  "symlink",
- "thiserror 2.0.6",
+ "thiserror 2.0.21",
  "time",
  "tracing-subscriber",
 ]
