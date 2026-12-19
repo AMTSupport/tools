@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Flake Health Check
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: DeterminateSystems/nix-installer-action@main
       - uses: DeterminateSystems/flake-checker-action@main
         with:
@@ -24,7 +24,7 @@ jobs:
       binaries: ${{ steps.generate-matrix.outputs.available_binaries }}
       matrix: ${{ steps.generate-matrix.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -103,7 +103,7 @@ jobs:
     runs-on: ${{ endsWith(matrix.system, 'darwin') && 'macos-latest' || 'ubuntu-latest' }}
     name: Build ${{ matrix.crate }} for ${{ matrix.system }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set Swap Space
         if: ${{ !endsWith(matrix.system, 'darwin') && !env.ACT }}
@@ -199,7 +199,7 @@ jobs:
     runs-on: ${{ endsWith(matrix.system, 'darwin') && 'macos-latest' || 'ubuntu-latest' }}
     name: Run Tests for ${{ matrix.crate.name }} on ${{ matrix.system }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v30
       - uses: DeterminateSystems/magic-nix-cache-action@v8
 

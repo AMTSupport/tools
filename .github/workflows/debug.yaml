@@ -22,7 +22,7 @@ jobs:
     runs-on: ${{ github.event.inputs.runner }}
     name: Debug Build ${{ github.event.inputs.ref }} on ${{ github.event.inputs.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ github.event.inputs.ref }}
