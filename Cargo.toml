@@ -102,7 +102,7 @@ self_update = { version = "0.41.0", default-features = false, features = [
 ] }
 thirtyfour = "0.35.0"
 is_elevated = "0.1.2"
-rustix = "0.38.42"
+rustix = "1.0.0"
 derivative = "2.2.0"
 
 # Ast & Macros
