@@ -116,7 +116,7 @@ jobs:
 
       - run: nix build .#${{ matrix.crate }}-${{ matrix.system }}-dev -L --accept-flake-config
 
-      - uses: actions/upload-artifact@v4.4.3
+      - uses: actions/upload-artifact@v4.6.2
         if: ${{ contains(needs.get-changes.outputs.binaries, matrix.crate) }}
         with:
           name: ${{ matrix.crate }}-${{ matrix.system }}
