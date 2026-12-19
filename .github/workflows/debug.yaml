@@ -33,7 +33,7 @@ jobs:
         with:
           swap-size-gb: 12
 
-      - uses: cachix/install-nix-action@v30
+      - uses: cachix/install-nix-action@v32
       - uses: DeterminateSystems/magic-nix-cache-action@v8
 
       - name: Setup tmate session for debugging
