@@ -444,7 +444,7 @@ dependencies = [
  "const_format",
  "fake",
  "filetime",
- "fs-err 3.0.0",
+ "fs-err 3.3.3",
  "futures",
  "futures-util",
  "glob",
@@ -1118,7 +1118,7 @@ dependencies = [
  "chrono",
  "cidr",
  "clap",
- "fs-err 3.0.0",
+ "fs-err 3.3.3",
  "futures",
  "iced",
  "iced_aw",
@@ -1845,9 +1845,9 @@ dependencies = [
 
 [[package]]
 name = "fs-err"
-version = "3.0.0"
+version = "3.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8bb60e7409f34ef959985bc9d9c5ee8f5db24ee46ed9775850548021710f807f"
+checksum = "8facec013726209d526295c247544b8a279dc184aaa6e483c7d3903c20ee1f0f"
 dependencies = [
  "autocfg",
 ]
@@ -5854,7 +5854,7 @@ checksum = "56e3fe0775abb70cbc66b077673efaa6dcaaf562728ff553d61e82537737a554"
 dependencies = [
  "crossbeam-channel",
  "symlink",
- "thiserror 2.0.6",
+ "thiserror 2.0.21",
  "time",
  "tracing-subscriber",
 ]
