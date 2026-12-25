@@ -68,7 +68,7 @@ jobs:
 
       - name: Upload Release Artifact for ${{ matrix.system }}
         if: steps.binary-exists.outputs.result == 'success'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: /tmp/${{ steps.binary-name.outputs.binary }}
 
