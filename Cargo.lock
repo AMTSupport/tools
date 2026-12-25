@@ -2416,7 +2416,7 @@ dependencies = [
  "http-cache",
  "http-cache-semantics",
  "reqwest 0.12.9",
- "reqwest-middleware",
+ "reqwest-middleware 0.4.0",
  "serde",
  "url",
 ]
@@ -3000,7 +3000,7 @@ dependencies = [
  "inquire",
  "quick-xml 0.37.1",
  "reqwest 0.12.9",
- "reqwest-middleware",
+ "reqwest-middleware 0.5.2",
  "serde",
  "test-log",
  "thirtyfour",
@@ -4860,6 +4860,20 @@ dependencies = [
  "reqwest 0.12.9",
  "serde",
  "thiserror 1.0.69",
+ "tower-service",
+]
+
+[[package]]
+name = "reqwest-middleware"
+version = "0.5.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "07bc3f1384cffa4f274dad2d4ddd73aed32fed8f786d96c6be8aa4e5fd3c3b58"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "http",
+ "reqwest 0.13.5",
+ "thiserror 2.0.21",
  "tower-service",
 ]
 
