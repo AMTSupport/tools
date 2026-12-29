@@ -100,7 +100,7 @@ rayon = "1.10.0"
 self_update = { version = "0.44.0", default-features = false, features = [
     "rustls",
 ] }
-thirtyfour = "0.35.0"
+thirtyfour = "0.38.0"
 is_elevated = "0.1.2"
 rustix = "0.38.42"
 derivative = "2.2.0"
